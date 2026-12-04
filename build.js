@@ -18,17 +18,28 @@ const VERSIONES = {
 };
 
 const plantilla = fs.readFileSync(path.join(__dirname, 'plantilla.html'), 'utf8');
+// Imagen de vista previa: usa assets/og-<id>-vertical.jpg si existe (con sus medidas), si no la horizontal 1200x630.
+const ogImg = id => {
+  const v = path.join(__dirname, 'assets', `og-${id}-vertical.jpg`);
+  if (!fs.existsSync(v)) return { file: `og-${id}.jpg`, w: 1200, h: 630 };
+  const buf = fs.readFileSync(v); let i = 2;
+  while (i < buf.length) { const m = buf[i + 1], len = buf.readUInt16BE(i + 2);
+    if (m >= 0xC0 && m <= 0xC2) return { file: `og-${id}-vertical.jpg`, h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+    i += 2 + len; }
+  throw new Error('JPG sin medidas: ' + v);
+};
 for (const [id, v] of Object.entries(VERSIONES)) {
   const url = BASE && `${BASE}${id}/`;
+  const img = ogImg(id);
   const og = BASE ? [
     `<meta property="og:type" content="website">`,
     `<meta property="og:title" content="Obra Navideña “A Christmas Carol” · ${v.nivel}">`,
     `<meta property="og:description" content="Miércoles 16 de diciembre, ${v.hora}. ¡Los esperamos en esta gran puesta en escena!">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${BASE}assets/og-${id}.jpg">`,
+    `<meta property="og:image" content="${BASE}assets/${img.file}">`,
     `<meta property="og:image:type" content="image/jpeg">`,
-    `<meta property="og:image:width" content="1200">`,
-    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:width" content="${img.w}">`,
+    `<meta property="og:image:height" content="${img.h}">`,
     `<meta property="og:locale" content="es_MX">`,
     `<meta name="twitter:card" content="summary_large_image">`
   ].join('\n') : '';
