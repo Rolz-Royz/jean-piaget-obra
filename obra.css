@@ -1,0 +1,153 @@
+/*
+  VOICE   festiva y teatral, cálida, para papás de primaria y preescolar
+  IDEA    la portada ilustrada del libro, convertida en un cartel de teatro escolar
+  PICTURE luna creciente gigante, cielo verde azulado con resplandor óxido, tejados victorianos, Scrooge caminando
+  COLOUR  noche #0f2e31 · luna/papel #efe6d2 · bufanda roja #a3262a · oro de velas #e8cf8a
+  TYPE    Kaushan Script (título a pincel) · Caveat Brush (letras a mano) · IM Fell English (programa victoriano) · Playfair 900 (fecha)
+*/
+:root{
+  --noche:#0f2e31; --noche-2:#16403f; --noche-3:#0a1f22; --oxido:#9b4a2c;
+  --luna:#efe6d2; --papel:#f3ead6; --tinta:#2a211b; --rojo:#a3262a; --rojo-2:#7d161b;
+  --oro:#c9a24a; --oro-2:#e8cf8a; --ventana:#f4b860;
+  --mano:'Caveat Brush',cursive; --pincel:'Kaushan Script',cursive; --fell:'IM Fell English',Georgia,serif;
+  --fellsc:'IM Fell English SC',Georgia,serif; --cartel:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--noche-3);color:var(--luna);font:17px/1.5 var(--fell);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+/* ---------- telón ---------- */
+#telon{position:fixed;inset:0;z-index:40;display:grid;place-items:center;overflow:hidden}
+.cortina{position:absolute;top:0;bottom:0;width:51%;transition:transform 1.6s cubic-bezier(.7,0,.2,1);
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 80%,rgba(0,0,0,.45)),
+    repeating-linear-gradient(90deg,#5e0c13 0 4px,#9c1c25 22px,#c22f38 34px,#8e1520 50px,#5e0c13 64px)}
+.cortina.izq{left:0;transform-origin:left;box-shadow:inset -18px 0 30px rgba(0,0,0,.45)}
+.cortina.der{right:0;transform-origin:right;box-shadow:inset 18px 0 30px rgba(0,0,0,.45)}
+.valance{position:absolute;top:0;left:0;right:0;height:70px;z-index:2;transition:transform 1.2s ease .4s;
+  background:radial-gradient(40px 26px at 40px 0,#8e1520 98%,transparent) 0 44px/80px 30px repeat-x,
+    linear-gradient(180deg,#6e0f17,#8e1520 60%) 0 0/100% 46px no-repeat;
+  filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.valance::after{content:"";position:absolute;left:0;right:0;top:44px;height:4px;background:var(--oro)}
+.telon-txt{position:relative;z-index:3;text-align:center;padding:24px;transition:opacity .5s}
+.presenta{font-family:var(--fellsc);font-size:15px;letter-spacing:.04em;color:var(--oro-2);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.telon.titulo{font-family:var(--pincel);font-size:clamp(50px,15vw,74px);line-height:1;margin:10px 0 28px;color:#fff6e4;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.btn-oro{border:0;border-radius:999px;padding:15px 30px;font-family:var(--fellsc);font-size:19px;color:var(--tinta);
+  background:linear-gradient(180deg,#f3df9f,var(--oro));box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 #fff6d8;
+  animation:late 2.2s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.05)}}
+#telon.abierto .izq{transform:translateX(-100%) scaleX(.6)}
+#telon.abierto .der{transform:translateX(100%) scaleX(.6)}
+#telon.abierto .valance{transform:translateY(-100%)}
+#telon.abierto .telon-txt{opacity:0;pointer-events:none}
+
+/* ---------- escena / portada ---------- */
+#obra{max-width:520px;margin:0 auto;background:var(--noche);box-shadow:0 0 80px rgba(0,0,0,.6)}
+.escena{position:relative;height:max(100svh,700px);overflow:hidden;isolation:isolate}
+.cielo{position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(70% 45% at 85% 72%,rgba(155,74,44,.75),transparent 70%),
+    radial-gradient(60% 40% at 10% 95%,rgba(122,59,42,.7),transparent 70%),
+    radial-gradient(80% 50% at 70% 25%,rgba(52,110,104,.55),transparent 70%),
+    linear-gradient(180deg,#0b2427 0%,var(--noche) 40%,#1d4442 75%,#3c3a2e 100%)}
+.cielo::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+.estrellas{position:absolute;inset:0 0 30% 0;z-index:-1}
+.estrella{position:absolute;color:#fff7e0;animation:titila var(--d,3s) ease-in-out infinite;animation-delay:var(--o,0s)}
+.estrella svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 4px rgba(255,240,200,.8))}
+@keyframes titila{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.3;transform:scale(.6) rotate(20deg)}}
+
+.luna{position:absolute;z-index:-1;width:min(138vw,700px);left:max(-34vw,-175px);top:36px;
+  filter:drop-shadow(0 0 40px rgba(246,233,200,.25));animation:respira 9s ease-in-out infinite}
+@keyframes respira{50%{transform:translateY(-6px) rotate(-1deg)}}
+
+.cabecera{position:absolute;top:18px;right:18px;z-index:2}
+.sello-logo{background:#fff;border-radius:14px;padding:8px 10px;width:clamp(120px,36vw,150px);box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(3deg)}
+
+.titulo-wrap{position:absolute;left:26%;right:3%;top:24%;z-index:2;text-align:center;transform:rotate(-5deg)}
+.obra-nav{font-family:var(--fellsc);font-size:16px;letter-spacing:.04em;color:var(--oro-2);margin-bottom:4px}
+.titulo{font-family:var(--pincel);font-weight:400;color:#fffaf0;line-height:.82;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.titulo span{display:block}
+.titulo .a{font-size:clamp(40px,11vw,58px);margin-left:-60%}
+.titulo .l1{font-size:clamp(54px,16vw,86px)}
+.titulo .l2{font-size:clamp(66px,19.5vw,104px);margin-left:22%}
+.autor{font-family:var(--pincel);font-size:clamp(28px,8vw,40px);color:#fffaf0;margin:6px 0 0 30%;line-height:1}
+
+.ciudad{position:absolute;left:0;right:0;bottom:54px;width:100%;height:30%;z-index:1}
+.ventana{animation:luz var(--d,5s) ease-in-out infinite;animation-delay:var(--o,0s)}
+@keyframes luz{0%,100%{opacity:1}45%{opacity:1}50%{opacity:.35}55%{opacity:1}}
+.humo{animation:humo 6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes humo{0%{opacity:0;transform:translate(0,0) scale(.5)}30%{opacity:.35}100%{opacity:0;transform:translate(14px,-40px) scale(1.6)}}
+.suelo{position:absolute;left:-10%;right:-10%;bottom:0;height:88px;z-index:2;border-radius:50% 50% 0 0/30px 30px 0 0;
+  background:linear-gradient(180deg,#fbf8f1,#e6e1d6);box-shadow:0 -6px 18px rgba(255,255,255,.15)}
+.scrooge{position:absolute;z-index:3;bottom:42px;width:118px;left:0;animation:camina 46s linear infinite;animation-delay:-14s}
+.scrooge .cuerpo{animation:bob .9s ease-in-out infinite}
+.scrooge .pierna1{transform-origin:46px 148px;animation:paso .9s ease-in-out infinite}
+.scrooge .pierna2{transform-origin:58px 148px;animation:paso .9s ease-in-out infinite reverse}
+@keyframes camina{from{transform:translateX(-120px)}to{transform:translateX(min(100vw,520px))}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes paso{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.desliza{position:absolute;z-index:4;bottom:12px;left:0;right:0;text-align:center;font-family:var(--mano);font-size:20px;color:#4a5a55;animation:late 2s ease-in-out infinite}
+
+/* ---------- bandas ---------- */
+.banda{padding:56px 28px;position:relative}
+.protagonistas{background:linear-gradient(180deg,#e6e1d6,var(--noche) 26px);padding-top:70px}
+.cita{font-family:var(--fell);font-style:italic;font-size:clamp(22px,6.2vw,27px);line-height:1.35;text-align:center;color:var(--luna);text-wrap:balance}
+.kicker{font-family:var(--fellsc);text-align:center;font-size:17px;color:var(--oro-2);text-wrap:balance}
+.espiritus{padding-top:8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.espiritu{text-align:center}
+.espiritu svg{width:min(86px,100%);margin:0 auto 8px}
+.espiritu figcaption{font-family:var(--mano);font-size:24px;color:var(--luna)}
+.llama{transform-box:fill-box;transform-origin:50% 100%;animation:llama 1.4s ease-in-out infinite}
+@keyframes llama{50%{transform:scale(.9,1.1) skewX(3deg)}}
+
+/* ---------- programa / boleto ---------- */
+.programa-wrap{padding-top:20px}
+.programa{position:relative;background:var(--papel);color:var(--tinta);text-align:center;border-radius:6px;padding:30px 26px 30px;
+  box-shadow:0 24px 50px -16px rgba(0,0,0,.7),inset 0 0 0 8px var(--papel),inset 0 0 0 9.5px var(--tinta),inset 0 0 0 13px var(--papel),inset 0 0 0 14px var(--tinta);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.programa::before,.programa::after{content:"";position:absolute;top:56%;width:26px;height:26px;border-radius:50%;background:var(--noche)}
+.programa::before{left:-13px}.programa::after{right:-13px}
+.prog-logo{width:62%;max-width:220px;margin:6px auto 10px;mix-blend-mode:multiply}
+.funcion{font-family:var(--fellsc);font-size:19px;color:var(--rojo)}
+.fecha{margin:8px 0 2px}
+.fecha span{display:block}
+.dia-sem{font-family:var(--fellsc);font-size:20px}
+.dia{font-family:var(--cartel);font-weight:900;font-size:96px;line-height:.95;color:var(--tinta)}
+.mes{font-family:var(--fell);font-style:italic;font-size:21px}
+.hora{display:inline-block;margin-top:12px;font-family:var(--cartel);font-weight:900;font-size:30px;color:#fff;background:var(--rojo);border-radius:4px;padding:4px 16px 6px;white-space:nowrap}
+.filete{display:flex;align-items:center;gap:12px;margin:26px auto 18px;max-width:260px;color:var(--oro)}
+.filete::before,.filete::after{content:"";flex:1;height:1px;background:var(--tinta);opacity:.5}
+.programa h2{font-family:var(--mano);font-weight:400;font-size:38px;line-height:1;color:var(--tinta)}
+.dato{font-size:19px;margin-top:8px}
+.precio{margin-top:10px;font-size:19px}
+.precio span{font-family:var(--cartel);font-weight:900;font-size:40px;color:var(--rojo);margin-right:4px;vertical-align:-4px}
+.nota{margin:20px auto 0;max-width:340px;border:1.5px dashed var(--rojo);border-radius:6px;padding:12px 14px;font-size:16.5px;line-height:1.4;color:var(--rojo-2);background:rgba(163,38,42,.05)}
+.cuenta{margin-top:20px;font-family:var(--mano);font-size:24px;color:#5d4a3b;min-height:1em}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn-rojo,.btn-linea{min-height:46px;border-radius:999px;padding:11px 20px;font-family:var(--fellsc);font-size:17px}
+.btn-rojo{border:0;color:#fff;background:var(--rojo);box-shadow:0 6px 14px -4px rgba(125,22,27,.55)}
+.btn-linea{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}
+.btn-rojo:active,.btn-linea:active,.btn-oro:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--oro-2);outline-offset:3px}
+
+/* ---------- cierre ---------- */
+.cierre{text-align:center;padding:60px 28px 70px;
+  background:radial-gradient(70% 50% at 50% 100%,rgba(155,74,44,.45),transparent 70%),var(--noche)}
+.esperamos{font-family:var(--mano);font-size:clamp(38px,11vw,52px);line-height:1.02;color:#fffaf0;text-wrap:balance}
+.tiny{font-family:var(--fell);font-style:italic;font-size:18px;color:var(--oro-2);margin-top:16px}
+.grupo{margin:38px auto 0;background:#f7f7f7;border-radius:12px;padding:10px 14px;max-width:340px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+
+/* aparición */
+.rev{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;translate:0 0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .rev{opacity:1;translate:none}
+  .scrooge{left:12%}
+}
