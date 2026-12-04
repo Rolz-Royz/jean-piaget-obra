@@ -34,7 +34,7 @@ button{font:inherit;cursor:pointer}
 .valance::after{content:"";position:absolute;left:0;right:0;top:44px;height:4px;background:var(--oro)}
 .telon-txt{position:relative;z-index:3;text-align:center;padding:24px;transition:opacity .5s}
 .presenta{font-family:var(--fellsc);font-size:15px;letter-spacing:.04em;color:var(--oro-2);text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.telon.titulo{font-family:var(--pincel);font-size:clamp(50px,15vw,74px);line-height:1;margin:10px 0 28px;color:#fff6e4;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.telon-titulo{font-family:var(--pincel);font-size:clamp(50px,15vw,74px);line-height:1;margin:10px 0 28px;color:#fff6e4;text-shadow:0 3px 14px rgba(0,0,0,.55)}
 .btn-oro{border:0;border-radius:999px;padding:15px 30px;font-family:var(--fellsc);font-size:19px;color:var(--tinta);
   background:linear-gradient(180deg,#f3df9f,var(--oro));box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 #fff6d8;
   animation:late 2.2s ease-in-out infinite}
@@ -141,6 +141,26 @@ button:focus-visible{outline:3px solid var(--oro-2);outline-offset:3px}
 .esperamos{font-family:var(--mano);font-size:clamp(38px,11vw,52px);line-height:1.02;color:#fffaf0;text-wrap:balance}
 .tiny{font-family:var(--fell);font-style:italic;font-size:18px;color:var(--oro-2);margin-top:16px}
 .grupo{margin:38px auto 0;background:#f7f7f7;border-radius:12px;padding:10px 14px;max-width:340px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+
+/* ---------- imagen de vista previa (WhatsApp): ?og ---------- */
+.og-panel{display:none}
+.og #telon,.og .desliza,.og .cabecera,.og #nieve,.og main>section:not(.escena),.og main>footer{display:none}
+.og #obra{max-width:1200px;box-shadow:none}
+.og .escena{width:1200px;height:630px}
+.og .luna{width:640px;left:-40px;top:-50px;animation:none}
+.og .titulo-wrap{left:250px;right:auto;width:500px;top:80px}
+.og .obra-nav{font-size:24px}
+.og .titulo .a{font-size:64px}.og .titulo .l1{font-size:116px}.og .titulo .l2{font-size:130px}.og .autor{font-size:44px}
+.og .ciudad{height:210px;bottom:44px}
+.og .suelo{height:70px}
+.og .scrooge{animation:none;left:70px;bottom:30px;width:120px}
+.og .og-panel{display:block;position:absolute;right:56px;top:70px;width:330px;z-index:4;text-align:center;color:var(--tinta);
+  background:var(--papel);border-radius:8px;padding:26px 24px 28px;transform:rotate(2deg);
+  box-shadow:0 24px 50px -10px rgba(0,0,0,.7),inset 0 0 0 6px var(--papel),inset 0 0 0 7.5px var(--tinta)}
+.og-panel img{width:210px;margin:0 auto 12px;mix-blend-mode:multiply}
+.og-fn{font-family:var(--fellsc);font-size:24px;color:var(--rojo)}
+.og-fecha{font-family:var(--fell);font-style:italic;font-size:25px;margin-top:4px}
+.og-hora{display:inline-block;margin-top:12px;font-family:var(--cartel);font-weight:900;font-size:38px;color:#fff;background:var(--rojo);border-radius:4px;padding:2px 18px 6px}
 
 /* aparición */
 .rev{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}

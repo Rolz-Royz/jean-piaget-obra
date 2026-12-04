@@ -2,6 +2,7 @@
   const F = window.FUNCION, $ = s => document.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
+  if (/[?&]og(&|=|$)/.test(location.search)) document.documentElement.classList.add('og');
 
   /* número pseudoaleatorio con semilla: la ciudad sale igual siempre */
   let seed = 11;
@@ -16,9 +17,11 @@
 
   /* ---------- ciudad victoriana ---------- */
   const ciudad = $('#ciudad');
+  const ANCHO = document.documentElement.classList.contains('og') ? 1000 : 400;
+  ciudad.setAttribute('viewBox', `0 0 ${ANCHO} 170`);
   let svg = '';
   const fila = (y0, hMin, hMax, color, ventanas) => {
-    for (let x = -10; x < 410;) {
+    for (let x = -10; x < ANCHO + 10;) {
       const w = 30 + rnd() * 34, h = hMin + rnd() * (hMax - hMin), top = 170 - h;
       const tipo = rnd();
       if (tipo < .45) svg += `<path d="M${x} 170 V${top} L${x + w / 2} ${top - 18 - rnd() * 14} L${x + w} ${top} V170z" fill="${color}"/>`;
