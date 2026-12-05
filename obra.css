@@ -123,18 +123,16 @@ button{font:inherit;cursor:pointer}
 .fecha{margin:8px 0 2px}
 .fecha span{display:block}
 .dia-sem{font-family:var(--fellsc);font-size:20px}
-.dia{font-family:var(--fell);font-size:96px;line-height:.95;color:var(--tinta)}
+.dia{font-family:var(--cartel);font-weight:900;font-size:96px;line-height:.95;color:var(--tinta)}
 .mes{font-family:var(--fell);font-style:italic;font-size:21px}
-.hora{display:inline-block;margin-top:12px;font-family:var(--fell);font-size:30px;color:#fff;background:var(--rojo);border-radius:4px;padding:4px 16px 6px;white-space:nowrap}
+.hora{display:inline-block;margin-top:12px;font-family:var(--cartel);font-weight:900;font-size:30px;color:#fff;background:var(--rojo);border-radius:4px;padding:4px 16px 6px;white-space:nowrap}
 .filete{display:flex;align-items:center;gap:12px;margin:26px auto 18px;max-width:260px;color:var(--oro)}
 .filete::before,.filete::after{content:"";flex:1;height:1px;background:var(--tinta);opacity:.5}
 .programa h2{font-family:var(--fell);font-weight:400;font-size:34px;line-height:1;color:var(--tinta)}
 .dato,.precio,.nota{font-family:var(--fell);font-weight:400;font-size:20px;line-height:1.4}
 .dato{margin-top:8px;text-wrap:balance}
 .precio{margin-top:8px}
-.monto{color:var(--rojo);font-size:36px;line-height:1;margin-right:4px;vertical-align:-3px}
-.peso{position:relative;display:inline-block}
-.peso::after{content:"";position:absolute;left:50%;top:-.04em;bottom:-.08em;width:.075em;margin-left:-.0375em;background:currentColor}
+.monto{font-family:var(--cartel);font-weight:900;color:var(--rojo);font-size:40px;line-height:1;margin-right:4px;vertical-align:-4px}
 .nota{margin:20px auto 0;max-width:340px;border:1.5px dashed var(--rojo);border-radius:6px;padding:12px 14px;color:var(--rojo-2);background:rgba(163,38,42,.05)}
 .cuenta{margin-top:20px;font-family:var(--fell);font-size:21px;color:#5d4a3b;min-height:1em}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
