@@ -8,7 +8,7 @@ const VERSIONES = {
   primaria: {
     nivel: 'Primaria', hora: '11:30 am', inicio: '11:30',
     logo: 'logo-primaria.webp', logoAlt: 'Colegio Jean Piaget de San Francisco, Educación Primaria',
-    nota: 'Por disponibilidad del espacio se asignan <b>4 boletos como máximo por alumno</b>.'
+    nota: 'Por disponibilidad del espacio se asignan 4 boletos como máximo por alumno.'
   },
   jardin: {
     nivel: 'Preescolar', hora: '9:00 am', inicio: '09:00',

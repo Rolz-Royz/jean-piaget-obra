@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer}
   filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
 .valance::after{content:"";position:absolute;left:0;right:0;top:44px;height:4px;background:var(--oro)}
 .telon-txt{position:relative;z-index:3;text-align:center;padding:24px;transition:opacity .5s}
-.presenta{font-family:var(--fellsc);font-size:15px;letter-spacing:.04em;color:var(--oro-2);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.presenta{font-family:var(--pincel);font-size:clamp(40px,12vw,64px);line-height:1.08;margin-bottom:30px;color:#fff6e4;text-shadow:0 3px 14px rgba(0,0,0,.55)}
 .telon-titulo{font-family:var(--pincel);font-size:clamp(50px,15vw,74px);line-height:1;margin:10px 0 28px;color:#fff6e4;text-shadow:0 3px 14px rgba(0,0,0,.55)}
 .btn-oro{border:0;border-radius:999px;padding:15px 30px;font-family:var(--fellsc);font-size:19px;color:var(--tinta);
   background:linear-gradient(180deg,#f3df9f,var(--oro));box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 #fff6d8;
@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer}
 /* ---------- bandas ---------- */
 .banda{padding:56px 28px;position:relative}
 .protagonistas{background:linear-gradient(180deg,#e6e1d6,var(--noche) 26px);padding-top:70px}
-.cita{font-family:var(--fell);font-style:italic;font-size:clamp(22px,6.2vw,27px);line-height:1.35;text-align:center;color:var(--luna);text-wrap:balance}
+.cita{font-family:var(--fell);font-size:clamp(27px,7.8vw,34px);line-height:1.3;text-align:center;color:#fffaf0;text-wrap:balance}
 .kicker{font-family:var(--fellsc);text-align:center;font-size:17px;color:var(--oro-2);text-wrap:balance}
 .libro{padding-top:8px;text-align:center}
 .libro-fig{width:min(62%,250px);margin:22px auto 0;transform:rotate(-3deg);perspective:800px}
@@ -120,7 +120,6 @@ button{font:inherit;cursor:pointer}
 .programa::before,.programa::after{content:"";position:absolute;top:56%;width:26px;height:26px;border-radius:50%;background:var(--noche)}
 .programa::before{left:-13px}.programa::after{right:-13px}
 .prog-logo{width:62%;max-width:220px;margin:6px auto 10px;mix-blend-mode:multiply}
-.funcion{font-family:var(--fellsc);font-size:19px;color:var(--rojo)}
 .fecha{margin:8px 0 2px}
 .fecha span{display:block}
 .dia-sem{font-family:var(--fellsc);font-size:20px}
@@ -130,10 +129,12 @@ button{font:inherit;cursor:pointer}
 .filete{display:flex;align-items:center;gap:12px;margin:26px auto 18px;max-width:260px;color:var(--oro)}
 .filete::before,.filete::after{content:"";flex:1;height:1px;background:var(--tinta);opacity:.5}
 .programa h2{font-family:var(--mano);font-weight:400;font-size:38px;line-height:1;color:var(--tinta)}
-.dato{font-size:19px;margin-top:8px}
-.precio{margin-top:10px;font-size:19px}
-.precio span{font-family:var(--cartel);font-weight:900;font-size:40px;color:var(--rojo);margin-right:4px;vertical-align:-4px}
-.nota{margin:20px auto 0;max-width:340px;border:1.5px dashed var(--rojo);border-radius:6px;padding:12px 14px;font-size:16.5px;line-height:1.4;color:var(--rojo-2);background:rgba(163,38,42,.05)}
+.dato,.precio,.nota{font-family:var(--fell);font-weight:400;font-size:20px;line-height:1.4}
+.dato{margin-top:8px;text-wrap:balance}
+.precio{margin-top:8px}
+.peso{position:relative;display:inline-block}
+.peso::after{content:"";position:absolute;left:50%;top:-.04em;bottom:-.08em;width:.075em;margin-left:-.0375em;background:currentColor}
+.nota{margin:20px auto 0;max-width:340px;border:1.5px dashed var(--rojo);border-radius:6px;padding:12px 14px;color:var(--rojo-2);background:rgba(163,38,42,.05)}
 .cuenta{margin-top:20px;font-family:var(--mano);font-size:24px;color:#5d4a3b;min-height:1em}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .btn-rojo,.btn-linea{min-height:46px;border-radius:999px;padding:11px 20px;font-family:var(--fellsc);font-size:17px}
@@ -168,6 +169,14 @@ button:focus-visible{outline:3px solid var(--oro-2);outline-offset:3px}
 .og-fn{font-family:var(--fellsc);font-size:24px;color:var(--rojo)}
 .og-fecha{font-family:var(--fell);font-style:italic;font-size:25px;margin-top:4px}
 .og-hora{display:inline-block;margin-top:12px;font-family:var(--cartel);font-weight:900;font-size:38px;color:#fff;background:var(--rojo);border-radius:4px;padding:2px 18px 6px}
+
+/* ---------- música ---------- */
+.sonido{position:fixed;left:16px;bottom:16px;z-index:35;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--oro-2);background:rgba(10,31,34,.82);border:1.5px solid var(--oro);box-shadow:0 6px 16px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+.sonido[hidden]{display:none}
+.sonido svg{width:22px;height:22px}
+.sonido .tache{display:none}
+.sonido.mudo .tache{display:inline}
+.og .sonido{display:none}
 
 /* aparición */
 .rev{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}

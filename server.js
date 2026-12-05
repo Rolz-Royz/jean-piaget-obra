@@ -1,6 +1,6 @@
 // Servidor estático mínimo para previsualizar el sitio: node server.js
 const http = require('http'), fs = require('fs'), path = require('path');
-const types = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.css': 'text/css', '.js': 'text/javascript' };
+const types = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.js': 'text/javascript' };
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   const file = path.join(__dirname, url.endsWith('/') ? url + 'index.html' : url);

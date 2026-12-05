@@ -69,7 +69,17 @@
 
   /* ---------- telón ---------- */
   const telon = $('#telon');
+  const musica = $('#musica'), sonido = $('#sonido');
+  musica.volume = .55;
+  sonido.addEventListener('click', () => {
+    musica.muted = !musica.muted;
+    if (!musica.muted && musica.paused) musica.play().catch(() => {});
+    sonido.classList.toggle('mudo', musica.muted);
+    sonido.setAttribute('aria-label', musica.muted ? 'Activar la música' : 'Silenciar la música');
+  });
   $('#abrir').addEventListener('click', () => {
+    musica.play().catch(() => {});
+    sonido.hidden = false;
     telon.classList.add('abierto');
     setTimeout(() => telon.remove(), reduce ? 100 : 1800);
   });
