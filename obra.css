@@ -90,7 +90,7 @@ button{font:inherit;cursor:pointer}
 @keyframes camina{from{transform:translateX(-120px)}to{transform:translateX(min(100vw,520px))}}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @keyframes paso{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
-.desliza{position:absolute;z-index:4;bottom:12px;left:0;right:0;text-align:center;font-family:var(--mano);font-size:20px;color:#4a5a55;animation:late 2s ease-in-out infinite}
+.desliza{position:absolute;z-index:4;bottom:12px;left:0;right:0;text-align:center;font-family:var(--fell);font-size:18px;color:#4a5a55;animation:late 2s ease-in-out infinite}
 
 /* ---------- bandas ---------- */
 .banda{padding:56px 28px;position:relative}
@@ -108,7 +108,7 @@ button{font:inherit;cursor:pointer}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .espiritu{text-align:center}
 .espiritu svg{width:min(86px,100%);margin:0 auto 8px}
-.espiritu figcaption{font-family:var(--mano);font-size:24px;color:var(--luna)}
+.espiritu figcaption{font-family:var(--fell);font-size:21px;color:var(--luna)}
 .llama{transform-box:fill-box;transform-origin:50% 100%;animation:llama 1.4s ease-in-out infinite}
 @keyframes llama{50%{transform:scale(.9,1.1) skewX(3deg)}}
 
@@ -123,19 +123,20 @@ button{font:inherit;cursor:pointer}
 .fecha{margin:8px 0 2px}
 .fecha span{display:block}
 .dia-sem{font-family:var(--fellsc);font-size:20px}
-.dia{font-family:var(--cartel);font-weight:900;font-size:96px;line-height:.95;color:var(--tinta)}
+.dia{font-family:var(--fell);font-size:96px;line-height:.95;color:var(--tinta)}
 .mes{font-family:var(--fell);font-style:italic;font-size:21px}
-.hora{display:inline-block;margin-top:12px;font-family:var(--cartel);font-weight:900;font-size:30px;color:#fff;background:var(--rojo);border-radius:4px;padding:4px 16px 6px;white-space:nowrap}
+.hora{display:inline-block;margin-top:12px;font-family:var(--fell);font-size:30px;color:#fff;background:var(--rojo);border-radius:4px;padding:4px 16px 6px;white-space:nowrap}
 .filete{display:flex;align-items:center;gap:12px;margin:26px auto 18px;max-width:260px;color:var(--oro)}
 .filete::before,.filete::after{content:"";flex:1;height:1px;background:var(--tinta);opacity:.5}
-.programa h2{font-family:var(--mano);font-weight:400;font-size:38px;line-height:1;color:var(--tinta)}
+.programa h2{font-family:var(--fell);font-weight:400;font-size:34px;line-height:1;color:var(--tinta)}
 .dato,.precio,.nota{font-family:var(--fell);font-weight:400;font-size:20px;line-height:1.4}
 .dato{margin-top:8px;text-wrap:balance}
 .precio{margin-top:8px}
+.monto{color:var(--rojo);font-size:36px;line-height:1;margin-right:4px;vertical-align:-3px}
 .peso{position:relative;display:inline-block}
 .peso::after{content:"";position:absolute;left:50%;top:-.04em;bottom:-.08em;width:.075em;margin-left:-.0375em;background:currentColor}
 .nota{margin:20px auto 0;max-width:340px;border:1.5px dashed var(--rojo);border-radius:6px;padding:12px 14px;color:var(--rojo-2);background:rgba(163,38,42,.05)}
-.cuenta{margin-top:20px;font-family:var(--mano);font-size:24px;color:#5d4a3b;min-height:1em}
+.cuenta{margin-top:20px;font-family:var(--fell);font-size:21px;color:#5d4a3b;min-height:1em}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .btn-rojo,.btn-linea{min-height:46px;border-radius:999px;padding:11px 20px;font-family:var(--fellsc);font-size:17px}
 .btn-rojo{border:0;color:#fff;background:var(--rojo);box-shadow:0 6px 14px -4px rgba(125,22,27,.55)}
@@ -146,7 +147,7 @@ button:focus-visible{outline:3px solid var(--oro-2);outline-offset:3px}
 /* ---------- cierre ---------- */
 .cierre{text-align:center;padding:60px 28px 70px;
   background:radial-gradient(70% 50% at 50% 100%,rgba(155,74,44,.45),transparent 70%),var(--noche)}
-.esperamos{font-family:var(--mano);font-size:clamp(38px,11vw,52px);line-height:1.02;color:#fffaf0;text-wrap:balance}
+.esperamos{font-family:var(--fell);font-size:clamp(32px,9vw,42px);line-height:1.15;color:#fffaf0;text-wrap:balance}
 .tiny{font-family:var(--fell);font-style:italic;font-size:18px;color:var(--oro-2);margin-top:16px}
 .grupo{margin:38px auto 0;background:#f7f7f7;border-radius:12px;padding:10px 14px;max-width:340px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 
