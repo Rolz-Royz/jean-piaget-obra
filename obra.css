@@ -150,6 +150,9 @@ button:focus-visible{outline:3px solid var(--oro-2);outline-offset:3px}
 .esperamos{font-family:var(--fell);font-size:clamp(32px,9vw,42px);line-height:1.15;color:#fffaf0;text-wrap:balance}
 .tiny{font-family:var(--fell);font-style:italic;font-size:18px;color:var(--oro-2);margin-top:16px}
 .grupo{margin:38px auto 0;background:#f7f7f7;border-radius:12px;padding:10px 14px;max-width:340px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.credito{margin-top:34px;font-family:var(--fellsc);font-size:15px;letter-spacing:.08em;color:rgba(255,250,240,.6)}
+.credito a{color:var(--oro-2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;display:inline-block;padding:10px 2px}
+.credito a:hover{color:#fffaf0}
 
 /* ---------- imagen de vista previa (WhatsApp): ?og ---------- */
 .og-panel{display:none}
